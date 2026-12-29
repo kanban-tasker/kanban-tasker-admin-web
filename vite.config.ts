@@ -12,6 +12,23 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     {
+      name: 'distribution-notices',
+      apply: 'build',
+      generateBundle() {
+        for (const fileName of [
+          'LICENSE.txt',
+          'THIRD_PARTY_LICENSES.txt',
+          'THIRD_PARTY_NOTICES.md',
+        ]) {
+          this.emitFile({
+            type: 'asset',
+            fileName,
+            source: readFileSync(new URL(fileName, import.meta.url)),
+          });
+        }
+      },
+    },
+    {
       name: 'admin-build-info',
       generateBundle() {
         this.emitFile({

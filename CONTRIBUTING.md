@@ -18,6 +18,10 @@ corepack yarn test:browser
 
 Test a signed-out visitor, an ordinary member, a permitted operator and a revoked operator. Verify a direct reload of Users, the empty state and keyboard access to the account panel. Use fictional records only. Check the Billing section with the service both enabled and disabled. Hiding an action in this UI never replaces an API authorization check.
 
+## Rights and attribution
+
+Submit original work you have permission to contribute under the [MIT license](LICENSE.txt). For third-party code or artwork, identify the source, version, license and any modifications in your pull request. Preserve required notices and update [third-party notices](THIRD_PARTY_NOTICES.md) and [license texts](THIRD_PARTY_LICENSES.txt) as needed. Keep official hosted assets and private configuration out of contributions.
+
 ## Sending a change
 
 Explain the behavior before and after the change and list which checks ran. Call out any required configuration, migration or rollback steps. Keep local settings, provider registrations, store files and real user data out of the diff. List the source and redistribution terms of new dependencies and assets. Use the [private process](SECURITY.md) for sensitive reports.

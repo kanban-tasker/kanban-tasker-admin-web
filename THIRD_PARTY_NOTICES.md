@@ -2,7 +2,11 @@
 
 The [MIT license](LICENSE.txt) covers original project code. Third-party software, fonts, icons and brands retain their respective terms. Use distinct branding for independent releases.
 
-Preserve the Inter font license from @fontsource-variable/inter with distributed subsets. Review the generated CSS, icons and fonts as well as JavaScript. Keep test images outside the site.
+The project MIT license includes the original neutral boards icon and the sample screenshot, apart from third-party work they contain. The official hosted brand and provider marks are separate.
+
+This site uses the variable Inter font from `@fontsource-variable/inter`. Preserve its copyright and [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) with the distributed WOFF2 subsets. Their terms appear in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt). Test fixtures and documentation screenshots stay outside the compiled site.
+
+Both `yarn build` and `yarn build:swa` write `LICENSE.txt`, `THIRD_PARTY_LICENSES.txt` and `THIRD_PARTY_NOTICES.md` to the site root. Keep all three files with the site.
 
 ## Dependency references
 

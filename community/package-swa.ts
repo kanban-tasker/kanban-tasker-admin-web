@@ -78,9 +78,6 @@ export async function packageSite(input: unknown, output: string) {
   await Promise.all([
     copyFile('auth-redirect.html', resolve(output, 'auth-redirect.html')),
     copyFile('community/signed-out.html', resolve(output, 'signed-out.html')),
-    ...['LICENSE.txt', 'THIRD_PARTY_LICENSES.txt', 'THIRD_PARTY_NOTICES.md'].map((file) =>
-      copyFile(file, resolve(output, file)),
-    ),
     writeFile(
       resolve(output, 'env-config.js'),
       'window.__KANBAN_ADMIN_CONFIG__ = ' + JSON.stringify(settings) + ';\n',
