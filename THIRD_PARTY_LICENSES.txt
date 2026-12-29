@@ -739,7 +739,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @isaacs/nonrecursive-glob-match 1.1.11 (License)
 isexe 4.0.0 (License)
 lru-cache 11.5.2 (License)
-tar 8.0.2 (License)
+tar 8.1.6 (License)
 ========================================================================
 
 # Blue Oak Model License
