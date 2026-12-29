@@ -29,9 +29,6 @@ def unique(rows):
 
 def parse(app, value):
     check(isinstance(value, str) and value.isascii(), "Expected a release identifier")
-    if app.endswith("-admin"):
-        check(re.fullmatch(SHA, value) and value != "0" * 40, "Expected a full build revision")
-        return value, 0
     suffix = {"windows": r"\.0", "android": r"\+[1-9]\d{0,9}", "apple": r"\+[1-9]\d{0,9}"}.get(app, "")
     check(re.fullmatch(VERSION + suffix, value), "Invalid component version for " + app)
     version, _, build = value.partition("+")
@@ -53,7 +50,7 @@ def notes(role, previous, current):
         before, after = previous[app], current[app]
         old, old_code = parse(app, before)
         new, new_code = parse(app, after)
-        if before != after and not app.endswith("-admin"):
+        if before != after:
             check(new >= old and (new_code > old_code if new_code else new > old),
                   "Version or build number did not advance for " + app)
         status = "Unchanged" if before == after else "Changed"
@@ -71,6 +68,16 @@ def at(repo, sha):
     path = "release-versions.json"
     check(git(repo, "ls-tree", sha, "--", path).startswith("100644 blob "), "Missing release manifest")
     return json.loads(git(repo, "cat-file", "blob", sha + ":" + path), object_pairs_hook=unique)
+
+
+# Each repository can verify only the packages that it builds from its own tree.
+PACKAGES = {"admin": ("kanban-admin", "package.json"), "billing": ("billing", "apps/api/package.json")}
+
+
+def check_package(component, data, versions):
+    package = json.loads(data, object_pairs_hook=unique)
+    check(isinstance(package, dict) and package.get("version") == versions[component],
+          "Match the package version to release-versions.json for " + component)
 
 
 def review(repo, role, branch, head, merge, computed):
@@ -95,7 +102,13 @@ def review(repo, role, branch, head, merge, computed):
         latest = max(stable, key=order)
         check(order(tag) > order(latest), "Repository tag did not advance")
         base = git(repo, "rev-parse", "refs/tags/" + latest + "^{commit}")
-    return tag, notes(role, at(repo, base), at(repo, merge))
+    current = at(repo, merge)
+    table = notes(role, at(repo, base), current)
+    if role in PACKAGES:
+        component, path = PACKAGES[role]
+        check(git(repo, "ls-tree", merge, "--", path).startswith("100644 blob "), "Missing package manifest")
+        check_package(component, git(repo, "cat-file", "blob", merge + ":" + path), current)
+    return tag, table
 
 
 if __name__ == "__main__":

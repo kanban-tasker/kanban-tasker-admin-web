@@ -11,9 +11,9 @@ The Git tag identifies a release of this repository. The entries in [release-ver
 
 ## Component versions
 
-- **kanban-admin** — Kanban Admin uses the full Git revision of the build. Record the revision used to produce the site.
+Kanban Admin starts at `0.1.0`. When shipping a new site, update `kanban-admin` in [release-versions.json](../release-versions.json) and `version` in [package.json](../package.json) together. For example, a bug fix could move both to `0.1.1`. Leave both unchanged for a documentation-only release.
 
-The initial entries carry forward earlier release records. A store submission can still be under review. Check actual distribution records and previously reserved build numbers before publishing. Fork maintainers can start their own component history and must use their own signing credentials.
+Use stable `MAJOR.MINOR.PATCH` numbers. The release check rejects mismatched versions and downgrades. The repository tag has its own sequence. A build with `VCS_REF` or `GITHUB_SHA` set writes the version and exact Git revision to `build-info.json`. Retain both when recording a deployment.
 
 ## Release automation
 
