@@ -37,6 +37,14 @@ The API checks access on protected calls. A hosted site also has a separate plat
 
 Follow the [Static Web Apps packaging steps](docs/hosting.md#azure-static-web-apps) to configure the site role, redirects and API scope. `corepack yarn build:swa` creates `artifacts/static-web-apps/` with gated routes and standalone callback files. Deploy the contents of that directory together. The build performs no upload.
 
+## Forks and branding
+
+You can fork the repository, build locally and contribute without renaming anything. If you distribute your own app or offer a separate service, please use a distinct name and logo. You can say “based on Kanban Tasker” without presenting your version as official.
+
+Identify the operator on the sign-in page and give users a support contact. Use your own domain, identity registration and redirect URLs.
+
+The [MIT license](LICENSE.txt) covers the original code and neutral sample artwork. Keep the copyright and license notices. The official Kanban Tasker name and logo are separate from the sample artwork. This guidance does not add conditions to the MIT license.
+
 ## Project guides
 
 [Architecture and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md)
