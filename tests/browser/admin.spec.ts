@@ -441,3 +441,28 @@ for (const billingEnabled of [false, true]) {
     },
   );
 }
+
+test('a visible user page removes plan details when the administrator turns Billing off', async ({
+  page,
+}) => {
+  await page.clock.install();
+  let billingEnabled = true;
+  let billingCalls = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.endsWith('/billing')) billingCalls++;
+  });
+  await page.route('**/api/v1/admin/context', (route) =>
+    route.fulfill({
+      json: { displayName: 'Test admin', environment: 'Development', billingEnabled },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await page.goto('/users/1');
+  await expect(page.getByText(/Billing is unavailable/)).toBeVisible();
+  const calls = billingCalls;
+  billingEnabled = false;
+  await page.clock.fastForward(61000);
+  await expect(page.getByText(/Billing is unavailable|Plan and access/)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: user.displayName })).toBeVisible();
+  expect(billingCalls).toBe(calls);
+});

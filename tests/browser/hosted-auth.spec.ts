@@ -266,3 +266,24 @@ for (const billingEnabled of [false, true]) {
     },
   );
 }
+
+test('the visible admin tab notices revocation without navigating or making a write', async ({
+  page,
+}) => {
+  await page.clock.install();
+  let denied = false;
+  let denials = 0;
+  await page.route('**/api/v1/admin/context', (route) => {
+    if (!denied) return route.fallback();
+    denials++;
+    return route.fulfill({ status: 403, json: {} });
+  });
+  await page.goto('/feedback');
+  await expect(page.getByRole('heading', { name: 'Feedback', exact: true })).toBeVisible();
+  denied = true;
+  await page.clock.fastForward(61000);
+  await expect(page.getByRole('alert')).toContainText('not authorized');
+  await expect(page.getByRole('main')).toHaveCount(0);
+  await page.clock.fastForward(61000);
+  expect(denials).toBe(1);
+});

@@ -23,7 +23,15 @@ export function AuthGate({ children }: { children: ReactNode }) {
     queryKey: ['admin-context'],
     queryFn: ({ signal }) => request('context', contextSchema, { signal }),
     staleTime: 60000,
+    // A stale time alone never rechecks a mounted operator. Stop polling after
+    // denial or sign-out, and let visible tabs learn about role/policy changes.
+    refetchInterval: (query) => (query.state.status === 'success' ? 60000 : false),
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: (query) => (query.state.status === 'success' ? 'always' : false),
+    retry: (count, error) =>
+      count === 0 && error instanceof ApiError && (error.status === 0 || error.status >= 500),
   });
+  const [checkingAccess, setCheckingAccess] = useState(false);
   const [loginError, setLoginError] = useState<unknown>();
   const error = loginError ?? context.error;
   const signedOut = error instanceof SignInRequiredError && error.reason === 'signed-out';
@@ -43,9 +51,14 @@ export function AuthGate({ children }: { children: ReactNode }) {
   }, [context.isError, lifecycle.state]);
 
   useEffect(() => {
+    let generation = 0;
     const lost = () => {
+      const attempt = ++generation;
+      setCheckingAccess(true);
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'admin-context' });
-      void queryClient.invalidateQueries({ queryKey: ['admin-context'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin-context'] }).finally(() => {
+        if (attempt === generation) setCheckingAccess(false);
+      });
     };
     window.addEventListener('admin-access-lost', lost);
     return () => window.removeEventListener('admin-access-lost', lost);
@@ -72,7 +85,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     );
   }
 
-  if (context.isPending) return <Loading />;
+  if (context.isPending || checkingAccess) return <Loading />;
 
   if (context.isError) {
     return (
