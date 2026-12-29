@@ -2,7 +2,9 @@
 
 Kanban Admin is the optional operator site for a Kanban Tasker API. Inspect service health, audit events, operations and user records, triage feedback and publish announcements. Account and plan details are read-only. Feedback and announcement actions can change server data.
 
-A self-hosted installation can run with just the user-facing client, API and database plus its chosen identity provider. Add this site only when you need operator tools and have a separate Microsoft Entra registration. Owning a workspace or signing in through the workspace identity provider gives no operator privileges.
+Self-hosters can run Kanban Tasker without this site. For operator access, use a separate Microsoft Entra registration. Owning a workspace or signing in through the workspace identity provider gives no operator privileges.
+
+[Local tests](#try-the-client-without-an-operator) · [Operator access](#operator-access) · [Architecture](docs/architecture.md) · [Hosting](docs/hosting.md)
 
 ![Read-only account details and sign-in identities for a fictional operator test case](docs/images/account.png)
 
@@ -19,7 +21,15 @@ corepack yarn playwright install chromium
 corepack yarn test:browser
 ```
 
-Playwright starts a loopback Vite server and supplies fictional API responses in Chromium. No API, tenant, credentials or payment provider is needed. To watch a single scenario, run `corepack yarn test:browser tests/browser/admin.spec.ts --headed`. See [development and testing](docs/development.md) for type checks, lint, builds, packaging checks and the source map.
+Playwright starts a loopback Vite server and supplies fictional API responses in Chromium. No API, tenant, credentials or payment provider is needed.
+
+For a shorter first run, replace the final command with the following. These two tests simulate a failed redirect, ordinary member denial, operator access and loss of that access while the tab stays open. They cover installations with and without Billing.
+
+```sh
+corepack yarn test:browser tests/browser/independent-auth.spec.ts
+```
+
+Add `--headed` to watch the access checks in Chromium. See [development and testing](docs/development.md) for type checks, lint, builds, packaging checks and the source map.
 
 ## Operator access
 
@@ -31,7 +41,9 @@ The API checks access on protected calls. A hosted site also has a separate plat
 
 ## Static hosting
 
-`corepack yarn build` produces `dist/`. A usable build needs [public configuration](docs/configuration.md) and a compatible API. The [hosting guide](docs/hosting.md) covers a loopback Docker example, static files, App Service, and upgrades. Remote sites require HTTPS and a supported platform sign-in gate.
+`corepack yarn build` produces `dist/`, including the three [license and notice files](docs/hosting.md#ordinary-static-build-and-app-service). Serve the entire directory at the site root.
+
+A usable build needs [public configuration](docs/configuration.md) and a compatible API. The [hosting guide](docs/hosting.md) covers a loopback Docker example, static files, App Service and upgrades. Remote sites require HTTPS and a supported platform sign-in gate.
 
 ### Azure Static Web Apps
 
@@ -47,7 +59,7 @@ The [MIT license](LICENSE.txt) covers the original code and neutral sample artwo
 
 ## Project guides
 
-[Architecture and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md)
+[Architecture](docs/architecture.md) · [Development and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md)
 
 [Compatibility and upgrades](COMPATIBILITY.md) · [Contributing](CONTRIBUTING.md) · [Getting help](SUPPORT.md) · [Private reporting](SECURITY.md) · [Changes](CHANGELOG.md)
 

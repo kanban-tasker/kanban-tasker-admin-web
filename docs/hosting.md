@@ -29,7 +29,7 @@ To stop only that service, use `docker compose -f compose.yaml -f compose.admin.
 
 ## Ordinary static build and App Service
 
-1. Install the pinned dependencies and run `corepack yarn build`. Serve `dist/` at the root. Copy [LICENSE.txt](../LICENSE.txt), [THIRD_PARTY_LICENSES.txt](../THIRD_PARTY_LICENSES.txt) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) beside `index.html` for manual hosting. The container and the SWA package already include these files.
+1. Install the pinned dependencies and run `corepack yarn build`. Serve `dist/` at the root. The [Vite build](../vite.config.ts) includes [LICENSE.txt](../LICENSE.txt), [THIRD_PARTY_LICENSES.txt](../THIRD_PARTY_LICENSES.txt) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) beside `index.html`. Keep these files together for manual hosting. The container and the Static Web Apps package also include them.
 2. Provide [public settings](configuration.md#public-settings) at build time or replace the deployed `/env-config.js` with your complete object. Keep HTML, settings and `/build-info.json` fresh. Serve real JavaScript, CSS and JSON files with appropriate content types. Return 404 for missing assets.
 3. Route client navigation such as `/users` and `/announcements/new` to `index.html` behind the gate. Reserve `/api/` and `/.auth/` for their own handlers. The [local Nginx example](../community/site.conf) illustrates static file handling.
 4. For App Service use `authMode: 'app-service'` and the matching `Staging` or `Production` environment. Require Entra authentication before serving the site. Restrict operator access, enable the platform token store and request the API's delegated scope. Configure the identity provider callback for the platform.
