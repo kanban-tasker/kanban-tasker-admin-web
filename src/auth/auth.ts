@@ -60,7 +60,7 @@ export function initializeAuth(): Promise<void> {
   })().catch((error: unknown) => {
     // A failed redirect (for example an expired authorization code) must not
     // prevent the sign-in button from starting a new interactive request.
-    if (staticWebApps) {
+    if (staticWebApps || config.authMode === 'entra') {
       initialization = undefined;
       msal = undefined;
     }
