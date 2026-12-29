@@ -1,0 +1,14 @@
+node_modules/
+dist/
+artifacts/
+.env*
+!.env.example
+!.env.local-dev
+*.local
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+.yarn/install-state.gz
+.yarn/cache/

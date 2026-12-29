@@ -1,0 +1,14 @@
+name: boards-admin-sandbox
+services:
+  admin:
+    build:
+      context: .
+      dockerfile: community/Dockerfile
+    volumes:
+      - type: bind
+        source: ./community/operator.local
+        target: /usr/share/nginx/html/env-config.js
+        read_only: true
+        bind:
+          create_host_path: false
+    ports: ["127.0.0.1:5176:8080"]

@@ -1,0 +1,46 @@
+# Kanban Admin
+
+Kanban Admin is the optional operator site for a Kanban Tasker API. Inspect service health, audit events, operations and user records, triage feedback and publish announcements. Account and plan details are read-only. Feedback and announcement actions can change server data.
+
+A self-hosted installation can run with just the user-facing client, API and database plus its chosen identity provider. Add this site only when you need operator tools and have a separate Microsoft Entra registration. Owning a workspace or signing in through the workspace identity provider gives no operator privileges.
+
+![Read-only account details and sign-in identities for a fictional operator test case](docs/images/account.png)
+
+_A fictional account on an independent server with Billing disabled._
+
+## Try the client without an operator
+
+Use Node 24.16 or later in the Node 24 line with Corepack. The project pins Yarn 4.14.1. Run these commands in a clean checkout without environment overrides.
+
+```sh
+corepack yarn install --immutable
+corepack yarn test
+corepack yarn playwright install chromium
+corepack yarn test:browser
+```
+
+Playwright starts a loopback Vite server and supplies fictional API responses in Chromium. No API, tenant, credentials or payment provider is needed. To watch a single scenario, run `corepack yarn test:browser tests/browser/admin.spec.ts --headed`. See [development and testing](docs/development.md) for type checks, lint, builds, packaging checks and the source map.
+
+## Operator access
+
+1. Start a disposable API and configure [the operator registration, API access policy and CORS](docs/configuration.md#operator-registration). Register `http://localhost:5176` as a SPA redirect.
+2. Copy [.env.example](.env.example) to the ignored `.env.local`. Fill in your public tenant ID, operator SPA client ID and delegated API scope. Check that the API origin matches the running API. Keep credentials out of browser files.
+3. Run `corepack yarn dev` and open [Users](http://localhost:5176/users) in a separate browser profile. Sign in with an assigned test operator. Open a fictional account and reload its detail URL. Repeat with a regular account and confirm denial.
+
+The API checks access on protected calls. A hosted site also has a separate platform sign-in gate. Follow [the acceptance checks](docs/hosting.md#verify-the-installation) before letting operators use it.
+
+## Static hosting
+
+`corepack yarn build` produces `dist/`. A usable build needs [public configuration](docs/configuration.md) and a compatible API. The [hosting guide](docs/hosting.md) covers a loopback Docker example, static files, App Service, and upgrades. Remote sites require HTTPS and a supported platform sign-in gate.
+
+### Azure Static Web Apps
+
+Follow the [Static Web Apps packaging steps](docs/hosting.md#azure-static-web-apps) to configure the site role, redirects and API scope. `corepack yarn build:swa` creates `artifacts/static-web-apps/` with gated routes and standalone callback files. Deploy the contents of that directory together. The build performs no upload.
+
+## Project guides
+
+[Architecture and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md)
+
+[Compatibility and upgrades](COMPATIBILITY.md) · [Contributing](CONTRIBUTING.md) · [Getting help](SUPPORT.md) · [Private reporting](SECURITY.md) · [Changes](CHANGELOG.md)
+
+[License](LICENSE.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Third-party licenses](THIRD_PARTY_LICENSES.txt)
