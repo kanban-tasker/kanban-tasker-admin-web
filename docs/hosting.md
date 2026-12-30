@@ -17,6 +17,8 @@ Open `http://localhost:5176/users` on the Docker host. [Compose](../compose.yaml
 
 The image contains a static client and has no platform gate or API proxy. Keep it on loopback. The Docker build excludes local operator settings. Supply the complete runtime object using the mount.
 
+Run `node community/check-site.ts` against the local container to verify deep links and confirm that API and platform authentication paths return an uncached 404. The example access log omits query strings and referrers.
+
 ### Add Admin to the API example
 
 The API checkout also offers an optional `admin` profile. Use it in place of the standalone container above. Its `BOARDS_ADMIN_DIR` setting defaults to `../kanban-tasker-admin-web` relative to the API checkout. Set it to the absolute Admin checkout path for a different layout. The profile uses the same `community/operator.local`, port and registration. Finish provisioning the API sandbox and operator policy first, then run from the API checkout.
