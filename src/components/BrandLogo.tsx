@@ -10,7 +10,7 @@ export function BrandLogo({
   return (
     <Box
       component="img"
-      src="/boards.svg"
+      src="/kanban-tasker-logo.png"
       alt={decorative ? '' : 'Kanban Tasker'}
       width={size}
       height={size}

@@ -62,6 +62,11 @@ test('SWA package protects the app and serves standalone callback and logout pag
     }
   }
   assert.match(await read('index.html'), /\/admin-assets\//);
+  assert.match(await read('index.html'), /href="\/kanban-tasker-logo\.png"/);
+  assert.deepEqual(
+    await readFile(resolve(output, 'kanban-tasker-logo.png')),
+    await readFile('public/kanban-tasker-logo.png'),
+  );
   assert.equal(
     await read('env-config.js'),
     'window.__KANBAN_ADMIN_CONFIG__ = ' + JSON.stringify(staticSettings(fixture)) + ';\n',
