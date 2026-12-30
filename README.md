@@ -12,6 +12,8 @@ _A fictional account on an independent server with Billing disabled._
 
 ## Try the client without an operator
 
+For your own Entra registration, see [operator setup](docs/configuration.md) and [reusing private settings](docs/configuration.md#reuse-settings-across-checkouts). The API authorizes each operator regardless of whether the installation uses Billing.
+
 Use Node 24.16 or later in the Node 24 line with Corepack. The project pins Yarn 4.14.1. Run these commands in a clean checkout without environment overrides.
 
 ```sh
@@ -34,7 +36,7 @@ Add `--headed` to watch the access checks in Chromium. See [development and test
 ## Operator access
 
 1. Start a disposable API and configure [the operator registration, API access policy and CORS](docs/configuration.md#operator-registration). Register `http://localhost:5176` as a SPA redirect.
-2. Copy [.env.example](.env.example) to the ignored `.env.local`. Fill in your public tenant ID, operator SPA client ID and delegated API scope. Check that the API origin matches the running API. Keep credentials out of browser files.
+2. Follow the [one-time setup](docs/configuration.md#set-up-a-checkout-once). In the ignored `.env.local`, use either your public registration fields from [.env.example](.env.example) or a pointer to your external profile. Check that the API origin matches the running API. Keep credentials out of browser files.
 3. Run `corepack yarn dev` and open [Users](http://localhost:5176/users) in a separate browser profile. Sign in with an assigned test operator. Open a fictional account and reload its detail URL. Repeat with a regular account and confirm denial.
 
 The API checks access on protected calls. A hosted site also has a separate platform sign-in gate. Follow [the acceptance checks](docs/hosting.md#verify-the-installation) before letting operators use it.
