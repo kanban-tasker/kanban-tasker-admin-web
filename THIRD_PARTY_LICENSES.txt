@@ -739,7 +739,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @isaacs/nonrecursive-glob-match 1.1.11 (License)
 isexe 4.0.0 (License)
 lru-cache 11.5.2 (License)
-tar 8.1.6 (License)
+tar 8.2.3 (License)
 ========================================================================
 
 # Blue Oak Model License
@@ -5826,7 +5826,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-node-gyp 13.0.2 (License)
+node-gyp 13.2.0 (License)
 ========================================================================
 
 Copyright (c) 2020 Node.js contributors. All rights reserved.
@@ -5859,7 +5859,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ========================================================================
-node-gyp 13.0.2 (License)
+node-gyp 13.2.0 (License)
 ========================================================================
 
 This software is made available under the terms of *either* of the licenses
@@ -5867,7 +5867,7 @@ found in LICENSE.APACHE or LICENSE.BSD. Contributions to this software is made
 under the terms of *both* these licenses.
 
 ========================================================================
-node-gyp 13.0.2 (License)
+node-gyp 13.2.0 (License)
 ========================================================================
 
 (The MIT License)
@@ -5896,7 +5896,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-node-gyp 13.0.2 (License)
+node-gyp 13.2.0 (License)
 xml-name-validator 5.0.0 (License)
 ========================================================================
 
@@ -6078,7 +6078,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 
 ========================================================================
-node-gyp 13.0.2 (License)
+node-gyp 13.2.0 (License)
 ========================================================================
 
 Copyright (c) Donald Stufft and individual contributors.
