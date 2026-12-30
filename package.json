@@ -59,7 +59,7 @@
     "semver@npm:^7.3.5": "npm:7.8.6",
     "semver@npm:^7.7.3": "npm:7.8.6",
     "source-map-js@npm:^1.2.1": "npm:1.2.2",
-    "tar@npm:^7.5.4": "npm:8.1.6",
+    "tar@npm:^7.5.4": "npm:8.2.3",
     "undici@npm:^8.4.1": "npm:8.12.2",
     "ws@npm:^8.18.3": "npm:8.23.0",
     "zod": "npm:4.6.6"
