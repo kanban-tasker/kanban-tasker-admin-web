@@ -4,9 +4,18 @@
 
 Admin has its own web origin, sign-in settings and authorization policy. These remain separate from the workspace client's OIDC or direct provider settings. Leave Admin out of the installation if you have no operator registration.
 
+## Set up a checkout once
+
+1. For `SelfHosted` or `SelfHostedWithBilling`, configure a separate [operator registration](#operator-registration), operator role, API authorization policy and CORS. Billing is optional. A managed installation needs the operator's approved registration for each environment. Workspace sign-in alone never grants Admin access.
+2. From this checkout, use Node 24.16+ in the Node 24 series and run `corepack yarn install --immutable`. Run `git check-ignore .env.local` and check that it prints the filename. Review existing overrides before replacing them.
+3. Choose one source of public fields. For one local registration, use the [individual Vite values](#operator-registration). For several environments or an operator-provided profile, use the [external file](#reuse-settings-across-checkouts). Keep the profile separate from the workspace client's settings.
+4. Start the matching API and use `corepack yarn dev` in your terminal or IDE. Open [Users](http://localhost:5176/users) with a disposable operator, reload and check that the expected API handles the context request. Repeat with a regular account in a separate browser profile. Confirm access is denied and no protected records appear.
+
+**Before contributing, including from a fork**, review `git status --short` and `git diff --cached`. Never submit deployment JSON, local paths, tenant registrations, operator identities, cookies, credentials, traces or compiled bundles. Keep `.env.local`, `community/operator.local` and `community/swa.local` ignored. Leave the tracked examples and runtime placeholder free of installation values. Run unreviewed changes in a clean checkout without private profiles or an operator session.
+
 ## Reuse settings across checkouts
 
-You can keep operator site settings in a separate private repository. Create an ignored `.env.local` in this checkout with a single pointer. Use an absolute path outside the web project, with forward slashes on Windows.
+Keep the JSON outside this checkout, its public directory and any container build context. Put only this line in the ignored `.env.local` at the repository root. Substitute an absolute path and use forward slashes on Windows. Keep the pointer out of `VITE_*` fields.
 
 ```dotenv
 KANBAN_SETTINGS_FILE=/home/developer/site-settings/admin.json
@@ -27,11 +36,17 @@ For local Entra development, the external file can start with this profile. Repl
 }
 ```
 
-Run `corepack yarn dev` for `development`. Add `production` for `corepack yarn build` and `staging` for `corepack yarn build --mode staging`. Use HTTPS and the host's authentication mode for hosted sites. See [hosting](hosting.md) for the separate routing, callbacks and operator gate. Building the bundle alone does not install that gate.
+Add a complete six-field section for each hosted mode you use. Set the exact environment label shown below, the HTTPS API origin and the registration for that site. Select `app-service` or `static-web-apps` to match the host. Run the ordinary package command without a preparation script.
 
-Each group replaces browser build inputs from the shell and dotenv files. Missing modes, non-string values, unknown fields and mismatched environments stop the build. The host can still supply a complete runtime configuration. Without a pointer, documented Vite settings continue to work. The explicit `dev:local-auth` command uses its loopback-only development configuration. CI refuses the local pointer. Restart Vite after edits.
+| Command                              | JSON section  | `VITE_ENVIRONMENT` |
+| ------------------------------------ | ------------- | ------------------ |
+| `corepack yarn dev`                  | `development` | `Development`      |
+| `corepack yarn build --mode staging` | `staging`     | `Staging`          |
+| `corepack yarn build`                | `production`  | `Production`       |
 
-Only the [six approved browser fields](../community/publicSettings.ts) belong in this file. They are visible to users. Keep credentials, operator object IDs and role assignments on the server. Use a separate web origin and registration for each environment. Independent installations can run with or without Billing and with or without this operator site. The API enforces the same operator check in both Billing modes.
+The shell takes priority over dotenv files when selecting the pointer. The selected section replaces all browser build inputs, including values from the shell. The [loader](../community/publicSettings.ts) rejects missing or empty sections, unknown fields, non-string values and conflicting environment names. The client validates the registration and origins at startup. A complete [runtime object](#public-settings) overrides the entire build configuration. Restart Vite after edits. Without a pointer the documented individual Vite settings apply.
+
+Each build replaces `dist/`. A hosted bundle can contact that environment and requires HTTPS. Complete [host setup](hosting.md) separately, including the operator gate and callback files. The explicit `dev:local-auth` command bypasses the pointer for a loopback fixture. CI rejects the local pointer. Use a clean checkout without it for browser tests and the separate [Static Web Apps packager](hosting.md#azure-static-web-apps).
 
 ## Operator registration
 
@@ -47,7 +62,7 @@ Use a disposable tenant and test accounts while developing. These are the respon
 
 On the API, check `AzureAd__Instance`, `AzureAd__TenantId` and `AzureAd__ClientId` for the API registration, and `AzureAd__Audience` when explicitly set. The API can omit its Microsoft bearer handler if the API client ID is absent on an independent installation. Configuring an operator registration alone leaves the workspace sign-in mode unchanged.
 
-For a first session, copy [the Vite example](../.env.example) to `.env.local` in the repository root and replace the placeholders in this example with your own registration values.
+For a checkout without a profile pointer, copy [the Vite example](../.env.example) to `.env.local` in the repository root and replace the placeholders with your own registration values.
 
 ```dotenv
 VITE_AUTH_MODE=entra
