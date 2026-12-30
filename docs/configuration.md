@@ -4,6 +4,16 @@
 
 Admin has its own web origin, sign-in settings and authorization policy. These remain separate from the workspace client's OIDC or direct provider settings. Leave Admin out of the installation if you have no operator registration.
 
+## Check sign-in support
+
+| Installation                                                 | Operator sign-in                                                                                                                                                                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SelfHosted` or `SelfHostedWithBilling` in local development | Choose `entra` and register a separate operator SPA. Either workspace profile can use OIDC or direct Microsoft, Google or Apple sign-in. Only a Microsoft Entra operator with the required API access can use this site. |
+| Hosted Staging or Production, including managed sites        | Use HTTPS and a supported [platform gate](hosting.md) with `app-service` or `static-web-apps`. Complete the operator registration and API policy too. A standalone static server cannot provide that gate.               |
+| Browser tests                                                | `local-dev` uses a fictional identity on loopback with the Vite dev server. It cannot authorize a hosted build.                                                                                                          |
+
+Billing changes which plan details the API may return. Billing administrator roles grant no access to this site.
+
 ## Set up a checkout once
 
 1. For `SelfHosted` or `SelfHostedWithBilling`, configure a separate [operator registration](#operator-registration), operator role, API authorization policy and CORS. Billing is optional. A managed installation needs the operator's approved registration for each environment. Workspace sign-in alone never grants Admin access.
@@ -15,7 +25,9 @@ Admin has its own web origin, sign-in settings and authorization policy. These r
 
 ## Reuse settings across checkouts
 
-Keep the JSON outside this checkout, its public directory and any container build context. Put only this line in the ignored `.env.local` at the repository root. Substitute an absolute path and use forward slashes on Windows. Keep the pointer out of `VITE_*` fields.
+1. Create a private settings repository or clone the operator's reviewed revision beside the source checkout. Keep it outside the web root and all container build contexts. A local directory also works. Vite reads the file from disk and needs no repository credentials.
+2. Give Admin its own file, such as `site-settings/admin.json`. Use a separate file and SPA registration for the workspace site. Review the API origin, environment and operator identity settings in each section.
+3. Put only this line in the Admin checkout's ignored `.env.local`. Substitute an absolute path and use forward slashes on Windows. Keep the pointer out of `VITE_*` fields.
 
 ```dotenv
 KANBAN_SETTINGS_FILE=/home/developer/site-settings/admin.json
@@ -43,6 +55,8 @@ Add a complete six-field section for each hosted mode you use. Set the exact env
 | `corepack yarn dev`                  | `development` | `Development`      |
 | `corepack yarn build --mode staging` | `staging`     | `Staging`          |
 | `corepack yarn build`                | `production`  | `Production`       |
+
+On another workstation, check out the settings revision and recreate this one pointer. After updating the settings repository, restart Vite or rebuild. To switch back to individual fields, remove the pointer from the shell and local dotenv files.
 
 The shell takes priority over dotenv files when selecting the pointer. The selected section replaces all browser build inputs, including values from the shell. The [loader](../community/publicSettings.ts) rejects missing or empty sections, unknown fields, non-string values and conflicting environment names. The client validates the registration and origins at startup. A complete [runtime object](#public-settings) overrides the entire build configuration. Restart Vite after edits. Without a pointer the documented individual Vite settings apply.
 
