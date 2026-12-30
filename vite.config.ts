@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
+import { publicSettings } from './community/publicSettings';
 
 const revision = process.env.VCS_REF || process.env.GITHUB_SHA || 'Unknown';
 const packageVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
@@ -8,7 +9,8 @@ const packageVersion = JSON.parse(readFileSync(new URL('./package.json', import.
 const buildInfo = { revision, version: revision === 'Unknown' ? 'Local' : packageVersion };
 
 export default defineConfig(({ mode }) => ({
-  define: { __ADMIN_BUILD__: JSON.stringify(buildInfo) },
+  envPrefix: [],
+  define: { __ADMIN_BUILD__: JSON.stringify(buildInfo), ...publicSettings(mode) },
   plugins: [
     react(),
     {

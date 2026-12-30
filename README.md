@@ -12,6 +12,8 @@ _A fictional account on an independent server with Billing disabled._
 
 ## Try the client without an operator
 
+For your own Entra registration, see [operator setup](docs/configuration.md) and [reusing private settings](docs/configuration.md#reuse-settings-across-checkouts). The API authorizes each operator regardless of whether the installation uses Billing.
+
 Use Node 24.16 or later in the Node 24 line with Corepack. The project pins Yarn 4.14.1. Run these commands in a clean checkout without environment overrides.
 
 ```sh

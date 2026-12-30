@@ -4,6 +4,35 @@
 
 Admin has its own web origin, sign-in settings and authorization policy. These remain separate from the workspace client's OIDC or direct provider settings. Leave Admin out of the installation if you have no operator registration.
 
+## Reuse settings across checkouts
+
+You can keep operator site settings in a separate private repository. Create an ignored `.env.local` in this checkout with a single pointer. Use an absolute path outside the web project, with forward slashes on Windows.
+
+```dotenv
+KANBAN_SETTINGS_FILE=/home/developer/site-settings/admin.json
+```
+
+For local Entra development, the external file can start with this profile. Replace the example registration values as described below.
+
+```json
+{
+  "development": {
+    "VITE_AUTH_MODE": "entra",
+    "VITE_ENVIRONMENT": "Development",
+    "VITE_API_BASE_URL": "http://127.0.0.1:51470",
+    "VITE_TENANT_ID": "YOUR_DIRECTORY_UUID",
+    "VITE_CLIENT_ID": "YOUR_OPERATOR_SPA_UUID",
+    "VITE_API_SCOPE": "api://YOUR_API_APPLICATION_UUID/access_as_user"
+  }
+}
+```
+
+Run `corepack yarn dev` for `development`. Add `production` for `corepack yarn build` and `staging` for `corepack yarn build --mode staging`. Use HTTPS and the host's authentication mode for hosted sites. See [hosting](hosting.md) for the separate routing, callbacks and operator gate. Building the bundle alone does not install that gate.
+
+Each group replaces browser build inputs from the shell and dotenv files. Missing modes, non-string values, unknown fields and mismatched environments stop the build. The host can still supply a complete runtime configuration. Without a pointer, documented Vite settings continue to work. The explicit `dev:local-auth` command uses its loopback-only development configuration. CI refuses the local pointer. Restart Vite after edits.
+
+Only the [six approved browser fields](../community/publicSettings.ts) belong in this file. They are visible to users. Keep credentials, operator object IDs and role assignments on the server. Use a separate web origin and registration for each environment. Independent installations can run with or without Billing and with or without this operator site. The API enforces the same operator check in both Billing modes.
+
 ## Operator registration
 
 Use a disposable tenant and test accounts while developing. These are the responsibilities of each component.
