@@ -736,7 +736,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ========================================================================
-@isaacs/nonrecursive-glob-match 1.1.11 (License)
+@isaacs/nonrecursive-glob-match 1.1.14 (License)
 isexe 4.0.0 (License)
 lru-cache 11.5.2 (License)
 tar 8.2.3 (License)
@@ -5715,7 +5715,7 @@ For more information, please see
 <http://creativecommons.org/publicdomain/zero/1.0/>
 
 ========================================================================
-minimatch 11.0.23 (License)
+minimatch 11.0.25 (License)
 ========================================================================
 
 # Blue Oak Model License
