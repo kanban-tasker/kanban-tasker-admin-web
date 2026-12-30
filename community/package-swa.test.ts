@@ -69,6 +69,8 @@ test('SWA package protects the app and serves standalone callback and logout pag
   for (const file of ['LICENSE.txt', 'THIRD_PARTY_LICENSES.txt', 'THIRD_PARTY_NOTICES.md']) {
     assert.equal(await read(file), await readFile(file, 'utf8'));
   }
+  assert.match(await read('THIRD_PARTY_NOTICES.md'), /Material Icons.*Apache License 2\.0/);
+  assert.match(await read('THIRD_PARTY_LICENSES.txt'), /Apache License\s+Version 2\.0/);
 
   // Chromium executes the real compiled MSAL bridge with no provider or API.
   const browser = await chromium.launch();
