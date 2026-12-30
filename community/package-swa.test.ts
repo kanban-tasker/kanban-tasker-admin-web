@@ -29,6 +29,11 @@ test('SWA package protects the app and serves standalone callback and logout pag
   t.after(() => rm(output, { recursive: true, force: true }));
   await packageSite(fixture, output);
   const read = (name: string) => readFile(resolve(output, name), 'utf8');
+  for (const file of ['LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt']) {
+    assert.equal(await read(file), await readFile(file, 'utf8'));
+  }
+  assert.match(await read('THIRD_PARTY_NOTICES.md'), /Material Icons.*Apache License 2\.0/);
+  assert.match(await read('THIRD_PARTY_LICENSES.txt'), /Apache License\s+Version 2\.0/);
   const config = JSON.parse(await read('staticwebapp.config.json'));
   assert.equal(config.navigationFallback, undefined);
   assert.deepEqual(config.responseOverrides, {

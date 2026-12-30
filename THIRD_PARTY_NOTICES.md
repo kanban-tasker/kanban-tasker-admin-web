@@ -6,6 +6,8 @@ The project MIT license includes the original neutral boards icon and the sample
 
 This site uses the variable Inter font from `@fontsource-variable/inter`. Preserve its copyright and [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) with the distributed WOFF2 subsets. Their terms appear in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt). Test fixtures and documentation screenshots stay outside the compiled site.
 
+The `@mui/icons-material` React components use the MIT license. The underlying [Google Material Icons](https://developers.google.com/fonts/docs/material_icons#licensing) artwork uses the Apache License 2.0. Its terms are included in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+
 Both `yarn build` and `yarn build:swa` write `LICENSE.txt`, `THIRD_PARTY_LICENSES.txt` and `THIRD_PARTY_NOTICES.md` to the site root. Keep all three files with the site.
 
 ## Dependency references
