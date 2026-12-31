@@ -4905,7 +4905,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ========================================================================
-js-yaml 4.3.2 (License)
+js-yaml 4.3.3 (License)
 ========================================================================
 
 (The MIT License)
@@ -18432,7 +18432,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ========================================================================
-ws 8.23.0 (License)
+ws 8.23.4 (License)
 ========================================================================
 
 Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
