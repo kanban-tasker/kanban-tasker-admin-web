@@ -1,6 +1,6 @@
 # Configure an operator site
 
-[Start here](../README.md) · [Hosting](hosting.md) · [Architecture](development.md)
+[Start here](../README.md) · [Hosting](hosting.md) · [Architecture](architecture.md) · [Development checks](development.md)
 
 Admin has its own web origin, sign-in settings and authorization policy. These remain separate from the workspace client's OIDC or direct provider settings. Leave Admin out of the installation if you have no operator registration.
 
@@ -48,7 +48,7 @@ For local Entra development, the external file can start with this profile. Repl
 }
 ```
 
-Add a complete six-field section for each hosted mode you use. Set the exact environment label shown below, the HTTPS API origin and the registration for that site. Select `app-service` or `static-web-apps` to match the host. Run the ordinary package command without a preparation script.
+For local development, the `development` section is sufficient. A separate Staging site is optional. Add a complete six-field section for each hosted mode you use. Set the exact environment label shown below, the HTTPS API origin and the registration for that site. Select `app-service` or `static-web-apps` to match the host. Run the ordinary package command without a preparation script.
 
 | Command                              | JSON section  | `VITE_ENVIRONMENT` |
 | ------------------------------------ | ------------- | ------------------ |
@@ -60,7 +60,7 @@ On another workstation, check out the settings revision and recreate this one po
 
 The shell takes priority over dotenv files when selecting the pointer. The selected section replaces all browser build inputs, including values from the shell. The [loader](../community/publicSettings.ts) rejects missing or empty sections, unknown fields, non-string values and conflicting environment names. The client validates the registration and origins at startup. A complete [runtime object](#public-settings) overrides the entire build configuration. Restart Vite after edits. Without a pointer the documented individual Vite settings apply.
 
-Each build replaces `dist/`. A hosted bundle can contact that environment and requires HTTPS. Complete [host setup](hosting.md) separately, including the operator gate and callback files. The explicit `dev:local-auth` command bypasses the pointer for a loopback fixture. CI rejects the local pointer. Use a clean checkout without it for browser tests and the separate [Static Web Apps packager](hosting.md#azure-static-web-apps).
+Each build replaces `dist/`. A hosted bundle can contact that environment and requires HTTPS. Complete [host setup](hosting.md) separately, including the operator gate and callback files. The explicit `dev:local-auth` command bypasses the pointer for a loopback fixture. A nonempty `CI` or `GITHUB_ACTIONS` process variable blocks the local pointer when selected. Use a clean checkout without it for browser tests and the separate [Static Web Apps packager](hosting.md#azure-static-web-apps).
 
 ## Operator registration
 
