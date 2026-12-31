@@ -16,7 +16,7 @@ The examples use fictional data in dark mode. Both light and dark modes are supp
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Work on Admin screens and test access rules      | Node, Corepack and Chromium. Start with the [browser tests](#try-the-client-without-an-operator).                                                                             |
 | Sign in to a local installation                  | The [Kanban Tasker API](https://github.com/kanban-tasker/kanban-tasker), your [operator registration](docs/configuration.md#operator-registration) and an assigned test user. |
-| Run the workspace app or try the local OIDC demo | Use the [workspace web client](https://github.com/kanban-tasker/kanban-tasker-web-react). You can leave Admin out.                                                            |
+| Run the workspace app or try the local OIDC demo | Use the [workspace web client](https://github.com/kanban-tasker/kanban-tasker-web). You can leave Admin out.                                                                  |
 
 ## Try the client without an operator
 
