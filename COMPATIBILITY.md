@@ -20,3 +20,12 @@ Test a signed-out visitor, an ordinary member, a permitted operator and a revoke
 ## Rollback
 
 If authorization or sign-in fails, restrict the admin site while investigating. Restore the previous compatible static bundle, its public configuration and routing as one unit. Keep the current operator allowlist and revocations. Revalidate HTML and configuration, then repeat all four access checks before reopening. Never relax role checks, use fixture mode or restore a user database to recover the site.
+
+## Compatibility checks for v0.1.0
+
+| Client | Counterpart | What was verified |
+| --- | --- | --- |
+| Kanban Admin 0.1.0 | Simulated independent sign-in with Billing enabled | Chromium exercised redirect retry and removal of the operator role during a session. |
+| Kanban Admin 0.1.0 | Simulated independent sign-in with Billing disabled | The same redirect and access checks passed without Billing. |
+
+Both tests used fixtures. For [API 2.1.54](https://github.com/kanban-tasker/kanban-tasker/tree/v0.1.0), verify your own identity registration, normal member denial and role revocation against the running server.

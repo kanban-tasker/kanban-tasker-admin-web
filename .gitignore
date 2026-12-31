@@ -12,3 +12,7 @@ test-results/
 
 .yarn/install-state.gz
 .yarn/cache/
+
+# Regenerate these from the release checkout.
+/release-inventory/
+/yarn-info.ndjson
