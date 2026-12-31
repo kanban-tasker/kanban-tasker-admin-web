@@ -10,7 +10,7 @@ Self-hosters can run Kanban Tasker without this site. For operator access, use a
 
 [Review feedback in Admin (33 s, silent MP4)](docs/demos/feedback-review.mp4) · Find a fictional [account](docs/images/account.png), open its feedback and mark a request as reviewed with high priority. Then check announcements.
 
-The examples use fictional data in dark mode. Both light and dark modes are supported. [Artwork terms](ARTWORK.md)
+The examples use fictional data in dark mode. Both light and dark modes are supported.
 
 | Goal                                             | What you need                                                                                                                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
