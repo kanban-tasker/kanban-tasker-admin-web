@@ -4,15 +4,19 @@ Kanban Admin is the optional operator site for a Kanban Tasker API. Inspect serv
 
 Self-hosters can run Kanban Tasker without this site. For operator access, use a separate Microsoft Entra registration. Owning a workspace or signing in through the workspace identity provider gives no operator privileges.
 
-[Local tests](#try-the-client-without-an-operator) · [Operator access](#operator-access) · [Architecture](docs/architecture.md) · [Hosting](docs/hosting.md)
+[Local tests](#try-the-client-without-an-operator) · [Operator access](#operator-access) · [Configuration](docs/configuration.md) · [Architecture](docs/architecture.md) · [Hosting](docs/hosting.md)
+
+| Goal                                             | What you need                                                                                                                                                                 |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work on Admin screens and test access rules      | Node, Corepack and Chromium. Start with the [browser tests](#try-the-client-without-an-operator).                                                                             |
+| Sign in to a local installation                  | The [Kanban Tasker API](https://github.com/kanban-tasker/kanban-tasker), your [operator registration](docs/configuration.md#operator-registration) and an assigned test user. |
+| Run the workspace app or try the local OIDC demo | Use the [workspace web client](https://github.com/kanban-tasker/kanban-tasker-web-react). You can leave Admin out.                                                            |
 
 ![Read-only account details and sign-in identities for a fictional operator test case](docs/images/account.png)
 
 _A fictional account on an independent server with Billing disabled._
 
 ## Try the client without an operator
-
-For your own Entra registration, see [operator setup](docs/configuration.md) and [reusing private settings](docs/configuration.md#reuse-settings-across-checkouts). The API authorizes each operator regardless of whether the installation uses Billing.
 
 Use Node 24.16 or later in the Node 24 line with Corepack. The project pins Yarn 4.14.1. Run these commands in a clean checkout without environment overrides.
 
@@ -38,7 +42,7 @@ Add `--headed` to watch the access checks in Chromium. See [development and test
 ## Operator access
 
 1. Start a disposable API and configure [the operator registration, API access policy and CORS](docs/configuration.md#operator-registration). Register `http://localhost:5176` as a SPA redirect. If you use the Kanban Tasker Compose example, [enable operator access on its API](docs/configuration.md#connect-to-the-local-api-sandbox) first. Its generated workspace accounts cannot sign in to Admin.
-2. Follow the [one-time setup](docs/configuration.md#set-up-a-checkout-once). In the ignored `.env.local`, use either your public registration fields from [.env.example](.env.example) or a pointer to your external profile. Check that the API origin matches the running API. Keep credentials out of browser files.
+2. Follow the [one-time setup](docs/configuration.md#set-up-a-checkout-once). In the ignored `.env.local`, use either your public registration fields from [.env.example](.env.example) or [a pointer to a separate configuration file](docs/configuration.md#reuse-settings-across-checkouts). Check that the API origin matches the running API. Keep credentials out of browser files and local settings out of contributions.
 3. Run `corepack yarn dev` and open [Users](http://localhost:5176/users) in a separate browser profile. Sign in with an assigned test operator. Open a fictional account and reload its detail URL. Repeat with a regular account and confirm denial.
 
 In the browser's Network panel look for `GET /api/v1/admin/context` on the selected API. The operator should get a 200 before the Users data loads. A rejected account must see no records. The API checks access on protected calls. A hosted site also has a separate platform sign-in gate. Follow [the acceptance checks](docs/hosting.md#verify-the-installation) before letting operators use it.
@@ -63,7 +67,7 @@ The [MIT license](LICENSE.txt) covers original code and neutral sample artwork. 
 
 ## Project guides
 
-[Architecture](docs/architecture.md) · [Development and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md)
+[Architecture](docs/architecture.md) · [Development and tests](docs/development.md) · [Settings and access](docs/configuration.md) · [Announcement audiences](docs/announcement-audiences.md) · [Hosting and troubleshooting](docs/hosting.md) · [Release versions](docs/releases.md)
 
 [Compatibility and upgrades](COMPATIBILITY.md) · [Contributing](CONTRIBUTING.md) · [Getting help](SUPPORT.md) · [Private reporting](SECURITY.md) · [Changes](CHANGELOG.md)
 
