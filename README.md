@@ -6,15 +6,17 @@ Self-hosters can run Kanban Tasker without this site. For operator access, use a
 
 [Local tests](#try-the-client-without-an-operator) · [Operator access](#operator-access) · [Configuration](docs/configuration.md) · [Architecture](docs/architecture.md) · [Hosting](docs/hosting.md)
 
+![Admin overview with activity, feedback, announcements and operations to review](docs/images/overview.png)
+
+[Watch the Admin demo (26 s, silent MP4)](docs/demos/administrator.mp4) · Find an [account](docs/images/account.png), check its linked identities, follow related feedback and review announcements.
+
+The examples use fictional data in dark mode. Both light and dark modes are supported. [Artwork terms](ARTWORK.md)
+
 | Goal                                             | What you need                                                                                                                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Work on Admin screens and test access rules      | Node, Corepack and Chromium. Start with the [browser tests](#try-the-client-without-an-operator).                                                                             |
 | Sign in to a local installation                  | The [Kanban Tasker API](https://github.com/kanban-tasker/kanban-tasker), your [operator registration](docs/configuration.md#operator-registration) and an assigned test user. |
 | Run the workspace app or try the local OIDC demo | Use the [workspace web client](https://github.com/kanban-tasker/kanban-tasker-web-react). You can leave Admin out.                                                            |
-
-![Read-only account details and sign-in identities for a fictional operator test case](docs/images/account.png)
-
-_A fictional account on an independent server with Billing disabled._
 
 ## Try the client without an operator
 
