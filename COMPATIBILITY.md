@@ -23,6 +23,16 @@ If authorization or sign-in fails, restrict the admin site while investigating. 
 
 ## Compatibility checks for v0.1.0
 
+From a full clone of this repository, open the exact source used for these checks in a new sibling directory. Run in Bash with an unused destination.
+
+```sh
+git fetch --no-tags origin refs/tags/v0.1.0 &&
+  test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "38b2d591a5df28d0ed23295459936c3e12249730" &&
+  git worktree add --detach ../kanban-tasker-admin-web-v0.1.0 38b2d591a5df28d0ed23295459936c3e12249730
+```
+
+For an upgrade to this static bundle, keep the corresponding runtime configuration and host rules together. The ordinary container uses the origin callback. Build the Static Web Apps package separately for its three dedicated sign-in resources.
+
 | Client | Counterpart | What was verified |
 | --- | --- | --- |
 | Kanban Admin 0.1.0 | Simulated independent sign-in with Billing enabled | Chromium exercised redirect retry and removal of the operator role during a session. |
