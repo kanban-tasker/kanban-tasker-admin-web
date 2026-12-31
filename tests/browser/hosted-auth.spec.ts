@@ -88,6 +88,21 @@ test('logout hides private data immediately and reports uncertain platform logou
   await expect(page.getByText('Signed out of Kanban Admin.', { exact: true })).toBeVisible();
 });
 
+test('hosted sessions without an expiry cannot load protected data', async ({ page }) => {
+  let apiCalls = 0;
+  await page.route('**/.auth/me', (route) =>
+    route.fulfill({ json: [{ ...identity()[0], expires_on: null }] }),
+  );
+  await page.route('**/api/v1/admin/**', (route) => {
+    apiCalls++;
+    return route.fulfill({ status: 403 });
+  });
+  await page.goto('/users');
+  await expect(page.getByText(/did not supply a Kanban API token/)).toBeVisible();
+  await expect(page.getByRole('main')).toHaveCount(0);
+  expect(apiCalls).toBe(0);
+});
+
 test('expired hosted sessions show a stable sign-in state without redirect loops', async ({
   page,
 }) => {
