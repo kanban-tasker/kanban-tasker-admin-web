@@ -89,6 +89,26 @@ VITE_API_SCOPE=api://YOUR_API_APPLICATION_UUID/access_as_user
 
 Run `corepack yarn dev` and open `http://localhost:5176/users`. Restart Vite after changing settings. Do not substitute `127.0.0.1` for `localhost` in the web address unless you also update the redirect and CORS registrations.
 
+## Connect to the local API sandbox
+
+The `kanban-tasker` repository's Compose example starts the workspace API on `http://127.0.0.1:51470`. Its generated settings allow the workspace site on port 51472. Adding the Admin container or running Vite alone leaves the API without an operator registration.
+
+1. Follow the API checkout's local Compose instructions and wait for [API readiness](http://127.0.0.1:51470/health/ready). Complete the [Entra registration](#operator-registration) above. Keep workspace sign-in and its email policy intact.
+2. In the API checkout, edit the ignored `.community/compose/appsettings.Local.json`. If running the API from source instead, use `src/KanbanTasker.Api/appsettings.Local.json`. Merge the settings below with the generated values. The dots describe nested JSON properties. Preserve the existing keys, test identities and other origins.
+
+| API setting                                                  | Value for the local example                                                                                                                        |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AzureAd.Instance`                                           | `https://login.microsoftonline.com/` for the public Microsoft cloud                                                                                |
+| `AzureAd.TenantId` and `Authentication.AdminAccess.TenantId` | Directory UUID matching Admin's `VITE_TENANT_ID`                                                                                                   |
+| `AzureAd.ClientId`                                           | API application UUID used in `VITE_API_SCOPE`. The browser uses the separate SPA UUID for `VITE_CLIENT_ID`.                                        |
+| `Authentication.AdminAccess.OperatorObjectIds`               | Array of permitted operator user object UUIDs in that directory                                                                                    |
+| `Cors.AllowedOrigins`                                        | Keep `http://127.0.0.1:51472` and append `http://localhost:5176`.                                                                                  |
+| `Authentication.BrowserSessions.AllowedOrigins`              | Keep workspace origins only, here `["http://127.0.0.1:51472"]`. If omitted, the API falls back to the broader CORS list. Admin uses bearer tokens. |
+
+3. With the database and identity service running, run `docker compose up -d --no-deps --force-recreate api` from the API checkout. For a source launch, restart the API process instead. Check readiness again. The Admin site and API read separate configuration files.
+4. In the Admin checkout use the [development profile](#reuse-settings-across-checkouts) or the individual fields above. Run `corepack yarn dev` and visit [Users](http://localhost:5176/users). Stop any Admin container using that port first.
+5. Verify `/api/v1/admin/context` returns 200 with the test operator and that Users still opens after reload. Repeat with an unassigned account in another profile and [test revocation](hosting.md#verify-the-installation). For a failed preflight check the CORS origin. For a 401 check the API registration and token audience. For a 403 check the role, tenant, delegated scope and operator object ID.
+
 ## Public settings
 
 All values can be read by visitors to the site. Never put credentials, tokens, private keys or operator allowlists in these files. Keep local overrides untracked.
