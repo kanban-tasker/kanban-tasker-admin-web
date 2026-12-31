@@ -8,7 +8,7 @@ Self-hosters can run Kanban Tasker without this site. For operator access, use a
 
 ![Admin overview with activity, feedback, announcements and operations to review](docs/images/overview.png)
 
-[Watch the Admin demo (26 s, silent MP4)](docs/demos/administrator.mp4) · Find an [account](docs/images/account.png), check its linked identities, follow related feedback and review announcements.
+[Review feedback in Admin (33 s, silent MP4)](docs/demos/feedback-review.mp4) · Find a fictional [account](docs/images/account.png), open its feedback and mark a request as reviewed with high priority. Then check announcements.
 
 The examples use fictional data in dark mode. Both light and dark modes are supported. [Artwork terms](ARTWORK.md)
 
