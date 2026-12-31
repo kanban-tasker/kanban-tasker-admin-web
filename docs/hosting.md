@@ -24,10 +24,10 @@ Run `node community/check-site.ts` against the local container to verify deep li
 The API checkout also offers an optional `admin` profile. Use it in place of the standalone container above. Its `BOARDS_ADMIN_DIR` setting defaults to `../kanban-tasker-admin-web` relative to the API checkout. Set it to the absolute Admin checkout path for a different layout. The profile uses the same `community/operator.local`, port and registration. Finish provisioning the API sandbox and operator policy first, then run from the API checkout.
 
 ```sh
-docker compose -f compose.yaml -f compose.admin.yaml --profile admin up --build -d
+docker compose --profile admin up --build -d
 ```
 
-To stop only that service, use `docker compose -f compose.yaml -f compose.admin.yaml --profile admin stop admin`. Keep the API's database volumes and private sandbox settings together.
+To add just the Admin site to a running default stack, use `docker compose --profile admin up --build -d admin`. To stop only that service, use `docker compose --profile admin stop admin`. Keep the API's database volumes and private sandbox settings together.
 
 ## Ordinary static build and App Service
 
