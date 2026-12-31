@@ -25,6 +25,8 @@ corepack yarn test:browser
 
 Playwright starts a loopback Vite server and supplies fictional API responses in Chromium. No API, tenant, credentials or payment provider is needed.
 
+Running `corepack yarn dev` in an unconfigured checkout displays **Administrator configuration could not be loaded**. To try the interface without a registration, use the browser tests. For a working operator session, follow [Operator access](#operator-access).
+
 For a shorter first run, replace the final command with the following. These two tests simulate a failed redirect, ordinary member denial, operator access and loss of that access while the tab stays open. They cover installations with and without Billing.
 
 ```sh
@@ -35,11 +37,11 @@ Add `--headed` to watch the access checks in Chromium. See [development and test
 
 ## Operator access
 
-1. Start a disposable API and configure [the operator registration, API access policy and CORS](docs/configuration.md#operator-registration). Register `http://localhost:5176` as a SPA redirect.
+1. Start a disposable API and configure [the operator registration, API access policy and CORS](docs/configuration.md#operator-registration). Register `http://localhost:5176` as a SPA redirect. If you use the Kanban Tasker Compose example, [enable operator access on its API](docs/configuration.md#connect-to-the-local-api-sandbox) first. Its generated workspace accounts cannot sign in to Admin.
 2. Follow the [one-time setup](docs/configuration.md#set-up-a-checkout-once). In the ignored `.env.local`, use either your public registration fields from [.env.example](.env.example) or a pointer to your external profile. Check that the API origin matches the running API. Keep credentials out of browser files.
 3. Run `corepack yarn dev` and open [Users](http://localhost:5176/users) in a separate browser profile. Sign in with an assigned test operator. Open a fictional account and reload its detail URL. Repeat with a regular account and confirm denial.
 
-The API checks access on protected calls. A hosted site also has a separate platform sign-in gate. Follow [the acceptance checks](docs/hosting.md#verify-the-installation) before letting operators use it.
+In the browser's Network panel look for `GET /api/v1/admin/context` on the selected API. The operator should get a 200 before the Users data loads. A rejected account must see no records. The API checks access on protected calls. A hosted site also has a separate platform sign-in gate. Follow [the acceptance checks](docs/hosting.md#verify-the-installation) before letting operators use it.
 
 ## Static hosting
 
