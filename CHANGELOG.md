@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 0.1.0
 
 An expired Microsoft redirect no longer prevents a new sign-in attempt in independent Entra deployments.
 
