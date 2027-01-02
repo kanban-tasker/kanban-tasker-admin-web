@@ -20,7 +20,8 @@ function readSession(value: unknown, now: number): HostedSession | null {
     throw new Error('Microsoft session information is unavailable. Please sign in again.');
   const identity = value.map(object).find((item) => item?.provider_name === 'aad');
   if (!identity) return null;
-  const expiresAt = typeof identity.expires_on === 'string' ? Date.parse(identity.expires_on) : NaN;
+  const expiresAt =
+    typeof identity.expires_on === 'string' ? Date.parse(identity.expires_on) : Number.NaN;
   if (
     typeof identity.access_token !== 'string' ||
     !identity.access_token ||
